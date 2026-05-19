@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.Venkata sai | AI & Full Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <script type="text/javascript">
+  (function () {
+    emailjs.init("jKgh-c-rbTXd8ogNo"); // Replace with your real EmailJS user ID
+  })();
+</script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0a0a0a;
+            color: #e2e8f0;
+            scroll-behavior: smooth;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #10b981);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .project-card {
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.25), 0 10px 10px -5px rgba(59, 130, 246, 0.1);
+        }
+        .skill-bar {
+            transition: width 1.5s ease-in-out;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -38px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border: 2px solid #1e293b;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 24px;
+            width: 2px;
+            height: calc(100% - 24px);
+            background: #334155;
+        }
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        #vanta-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .glow {
+            animation: glow 2s infinite alternate;
+        }
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 5px -5px #3b82f6;
+            }
+            to {
+                box-shadow: 0 0 20px 5px #3b82f6;
+            }
+        }
+        .rotate-3d {
+            animation: rotate3d 15s infinite linear;
+        }
+        @keyframes rotate3d {
+            0% {
+                transform: rotateY(0deg) rotateX(10deg);
+            }
+            100% {
+                transform: rotateY(360deg) rotateX(10deg);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black bg-opacity-80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold gradient-text">Sai</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                        <a href="#about" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">About</a>
+                        <a href="#projects" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Projects</a>
+                        <a href="#education" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Education</a>
+                        <a href="#contact" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-300 hover:text-white focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-12">
+            <a href="#projects" class="inline-flex items-center px-6 py-3 border border-blue-500 text-blue-400 rounded-full font-medium hover:bg-blue-500 hover:text-white transition-all transform hover:scale-105">
+                View All Projects <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-900">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#about" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#projects" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Projects</a>
+                <a href="#education" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Education</a>
+                <a href="#contact" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div id="vanta-bg"></div>
+        <div class="absolute inset-0 bg-black opacity-50"></div>
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 gradient-text">M.Venkata Sai</h1>
+            <p class="text-xl md:text-2xl mb-8 text-gray-300">Generative AI • Full Stack Projects • Machine Learning</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#projects" class="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full font-medium hover:opacity-90 transition-all transform hover:scale-105">
+                    View Projects
+                </a>
+                <a href="https://drive.google.com/file/d/11EZTODPTFz51e_UywzIv7iohH6B1diGd/view?usp=drive_link" class="px-6 py-3 border border-blue-500 text-blue-400 rounded-full font-medium hover:bg-blue-500 hover:text-white transition-all transform hover:scale-105">
+                    Download Resume
+                </a>
+                <a href="https://github.com/Saivs123" target="_blank" class="px-6 py-3 border border-green-500 text-green-400 rounded-full font-medium hover:bg-green-500 hover:text-white transition-all transform hover:scale-105">
+                    GitHub Profile
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-0 right-0 flex justify-center">
+            <a href="#about" class="text-gray-400 hover:text-white animate-bounce">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4 gradient-text">About Me</h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mb-8"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="relative">
+                <div class="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl opacity-75 blur-lg rotate-3d"></div>
+                <div class="relative bg-gray-800 rounded-2xl p-8 h-full">
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                       Data Science Software Engineer specializing in machine learning, generative AI, and computer vision. Proven ability to build and deploy scalable AI architectures that translate complex data into high-impact engineering outcomes.
+                    </p>
+                    <div class="mt-8">
+                        <h3 class="text-xl font-semibold mb-4 text-blue-400">Personal Info</h3>
+                        <div class="space-y-2">
+                            <p class="flex items-center text-gray-300"><i class="fas fa-envelope mr-3 text-blue-400"></i> sai91604353@gmail.com</p>
+                            <p class="flex items-center text-gray-300"><i class="fas fa-phone mr-3 text-blue-400"></i> +91-6301106923</p>
+                            
+<p class="flex items-center text-gray-300">
+    <i class="fab fa-github mr-3 text-blue-400"></i>
+    <a href="https://github.com/Saivs123" target="_blank" class="hover:underline hover:text-blue-400">
+        https://github.com/Saivs123
+    </a>
+</p>
+<p class="flex items-center text-gray-300 mt-2">
+    <i class="fab fa-linkedin mr-3 text-blue-400"></i>
+    <a href="www.linkedin.com/in/venkata-sai6301" target="_blank" class="hover:underline hover:text-blue-400">
+        www.linkedin.com/in/venkata-sai
+    </a>
+</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-2xl font-semibold mb-6 text-blue-400">Skills</h3>
+                <h3 class="text-2xl font-semibold mb-6 text-blue-400">Technical Skills</h3>
+<div class="flex flex-wrap gap-3 mb-10">
+    <span class="px-4 py-2 bg-gray-800 rounded-full text-gray-300">Python</span>
+     <span class="px-4 py-2 bg-gray-800 rounded-full text-gray-300">Java</span>
+
+        <span class="px-4 py-2 bg-gray-800 rounded-full text-gray-300">HTML, CSS</span>
+    <span class="px-4 py-2 bg-gray-800 rounded-full text-gray-300">JavaScript</span>
+        <span class="px-4 py-2 bg-gray-800 rounded-full text-gray-300">SQL</span>
+            <span class="px-4 py-2 bg-gray-800 rounded-full text-gray-300">Gen AI</span>
+                <span class="px-4 py-2 bg-gray-800 rounded-full text-gray-300">Data Science</span>
+                <span class="px-4 py-2 bg-gray-800 rounded-full text-gray-300">MCP</span>
+
+
+
+    <span class="px-4 py-2 bg-gray-800 rounded-full text-gray-300">Machine Learning</span>
+    <span class="px-4 py-2 bg-gray-800 rounded-full text-gray-300">Deep Learning</span>
+    <span class="px-4 py-2 bg-gray-800 rounded-full text-gray-300">Generative AI</span>
+    <span class="px-4 py-2 bg-gray-800 rounded-full text-gray-300">GitHub</span>
+    <span class="px-4 py-2 bg-gray-800 rounded-full text-gray-300">Langchain</span>
+    <span class="px-4 py-2 bg-gray-800 rounded-full text-gray-300">VS code</span>
+</div>
+
+                
+                <h3 class="text-2xl font-semibold mt-10 mb-6 text-blue-400">Soft Skills</h3>
+                <div class="flex flex-wrap gap-3">
+                    <span class="px-4 py-2 bg-gray-800 rounded-full text-gray-300">Communication</span>
+                    <span class="px-4 py-2 bg-gray-800 rounded-full text-gray-300">Problem Solving</span>
+                    <span class="px-4 py-2 bg-gray-800 rounded-full text-gray-300">Leadership</span>
+                    <span class="px-4 py-2 bg-gray-800 rounded-full text-gray-300">Time Management</span>
+                    <span class="px-4 py-2 bg-gray-800 rounded-full text-gray-300">Self-learning</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-gray-900 bg-opacity-50">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4 gradient-text">Featured Projects</h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mb-8"></div>
+            <p class="max-w-2xl mx-auto text-gray-400">Explore my innovative projects that combine cutting-edge technologies with real-world applications</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Project 1 -->
+            <div class="project-card bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-500 group">
+                <div class="relative h-48 overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-500 to-purple-600 opacity-70 group-hover:opacity-30 transition-opacity duration-500"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-32 h-32 rounded-full bg-blue-500 opacity-20 group-hover:opacity-10 group-hover:scale-150 transition-all duration-500"></div>
+                    </div>
+                    <div class="relative h-full flex items-center justify-center">
+                        <i class="fas fa-brain text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-125 transition-all duration-500"></i>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-2 text-white">Image Semantic Segmentation</h3>
+                    <p class="text-gray-400 mb-4">2024 • Python, Deep Learning, Generative AI</p>
+                    <p class="text-gray-300 mb-6 group-hover:block">Built a model using synthetic datasets for better object detection and segmentation in autonomous driving, plus image captioning for scenario labeling.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-gray-700 rounded-full text-xs text-blue-400">Python</span>
+                        <span class="px-3 py-1 bg-gray-700 rounded-full text-xs text-purple-400">Deep Learning</span>
+                        <span class="px-3 py-1 bg-gray-700 rounded-full text-xs text-green-400">Generative AI</span>
+                    </div>
+                    <a href="https://github.com/Saivs123/image-semantic-segmentation.git" class="inline-flex items-center text-blue-400 hover:text-blue-300">
+                        View on GitHub <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+            
+            
+            <!-- Project 2 -->
+            <div class="project-card bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-500 group">
+                <div class="relative h-48 overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-yellow-500 to-orange-600 opacity-70 group-hover:opacity-30 transition-opacity duration-500"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-32 h-32 rounded-full bg-yellow-500 opacity-20 group-hover:opacity-10 group-hover:scale-150 transition-all duration-500"></div>
+                    </div>
+                    <div class="relative h-full flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-125 transition-all duration-500"></i>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-2 text-white">Smart Surveillance System</h3>
+                    <p class="text-gray-400 mb-4">2024 • HTML, CSS, Deep Learning</p>
+                    <p class="text-gray-300 mb-6 group-hover:block">Integrated YOLO-based object detection and face recognition. Triggers alerts for unknown faces via SMTP email for real-time security.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-gray-700 rounded-full text-xs text-blue-400">HTML/CSS</span>
+                        <span class="px-3 py-1 bg-gray-700 rounded-full text-xs text-purple-400">Deep Learning</span>
+                        <span class="px-3 py-1 bg-gray-700 rounded-full text-xs text-red-400">YOLO</span>
+                    </div>
+                    <a href="https://github.com/Saivs123/smart_survillance_system.git" class="inline-flex items-center text-blue-400 hover:text-blue-300">
+                        View on GitHub <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            
+            
+            
+
+         
+
+            <!-- Project 5 -->
+            <div class="project-card bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-500 group">
+                <div class="relative h-48 overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-red-500 to-pink-600 opacity-70 group-hover:opacity-30 transition-opacity duration-500"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-32 h-32 rounded-full bg-red-500 opacity-20 group-hover:opacity-10 group-hover:scale-150 transition-all duration-500"></div>
+                    </div>
+                    <div class="relative h-full flex items-center justify-center">
+                        <i class="fas fa-university text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-125 transition-all duration-500"></i>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-2 text-white">Banking Application</h3>
+                    <p class="text-gray-400 mb-4">2024 • Java, JSP, MySQL</p>
+                    <p class="text-gray-300 mb-6 group-hover:block">Web-based banking system with customer/admin roles, transaction management, and layered architecture with email notifications.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-gray-700 rounded-full text-xs text-blue-400">Java</span>
+                        <span class="px-3 py-1 bg-gray-700 rounded-full text-xs text-green-400">JSP</span>
+                        <span class="px-3 py-1 bg-gray-700 rounded-full text-xs text-orange-400">MySQL</span>
+                    </div>
+                    <a href="https://github.com/Mouli9625/banking-application.git" class="inline-flex items-center text-blue-400 hover:text-blue-300">
+                        View on GitHub <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+        
+
+            <!-- Project 7 -->
+<div class="project-card bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-500 group">
+    <div class="relative h-48 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-pink-500 to-red-600 opacity-70 group-hover:opacity-30 transition-opacity duration-500"></div>
+        <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-32 h-32 rounded-full bg-pink-500 opacity-20 group-hover:opacity-10 group-hover:scale-150 transition-all duration-500"></div>
+        </div>
+        <div class="relative h-full flex items-center justify-center">
+            <i class="fas fa-utensils text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-125 transition-all duration-500"></i>
+        </div>
+    </div>
+    <div class="p-6">
+        <h3 class="text-2xl font-bold mb-2 text-white">Cuisine Connect</h3>
+        <p class="text-gray-400 mb-4">2024 • HTML, CSS, JavaScript</p>
+        <p class="text-gray-300 mb-6 group-hover:block">Designed a restaurant website with chef profiles, service highlights, and a table booking system. Focused on clean UI and intuitive user experience to improve customer engagement.</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+            <span class="px-3 py-1 bg-gray-700 rounded-full text-xs text-blue-400">HTML</span>
+            <span class="px-3 py-1 bg-gray-700 rounded-full text-xs text-yellow-400">CSS</span>
+            <span class="px-3 py-1 bg-gray-700 rounded-full text-xs text-purple-400">JavaScript</span>
+        </div>
+        <a href="https://github.com/Mouli9625/Cuisine-Connect.git" class="inline-flex items-center text-blue-400 hover:text-blue-300">
+            View on GitHub <i class="fas fa-arrow-right ml-2"></i>
+        </a>
+    </div>
+</div>
+
+<!-- Project 8 -->
+<div class="project-card bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-500 group">
+    <div class="relative h-48 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-gray-500 to-blue-700 opacity-70 group-hover:opacity-30 transition-opacity duration-500"></div>
+        <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-32 h-32 rounded-full bg-gray-500 opacity-20 group-hover:opacity-10 group-hover:scale-150 transition-all duration-500"></div>
+        </div>
+        <div class="relative h-full flex items-center justify-center">
+            <i class="fas fa-clock text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-125 transition-all duration-500"></i>
+        </div>
+    </div>
+    <div class="p-6">
+        <h3 class="text-2xl font-bold mb-2 text-white">Employee Time Tracker</h3>
+        <p class="text-gray-400 mb-4">2024 • Java, JSP, MySQL</p>
+        <p class="text-gray-300 mb-6 group-hover:block">Web app to manage employee attendance and roles. Admins can assign departments, manage records, and view attendance summaries. Built using Servlets and JSP, hosted on Apache Tomcat.</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+            <span class="px-3 py-1 bg-gray-700 rounded-full text-xs text-blue-400">Java</span>
+            <span class="px-3 py-1 bg-gray-700 rounded-full text-xs text-green-400">JSP</span>
+            <span class="px-3 py-1 bg-gray-700 rounded-full text-xs text-orange-400">MySQL</span>
+        </div>
+        <a href="https://github.com/Mouli9625/employee-tracker.git" class="inline-flex items-center text-blue-400 hover:text-blue-300">
+            View on GitHub <i class="fas fa-arrow-right ml-2"></i>
+        </a>
+    </div>
+</div>
+
+
+
+
+            <!-- Publication -->
+            <div class="project-card bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-500 group col-span-1 md:col-span-2 lg:col-span-3">
+                <div class="relative h-48 overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-purple-900 to-blue-900 opacity-70 group-hover:opacity-30 transition-opacity duration-500"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-32 h-32 rounded-full bg-purple-900 opacity-20 group-hover:opacity-10 group-hover:scale-150 transition-all duration-500"></div>
+                    </div>
+                    <div class="relative h-full flex items-center justify-center">
+                        <i class="fas fa-book-open text-6xl text-white opacity-80 group-hover:opacity-100 group-hover:scale-125 transition-all duration-500"></i>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-2 text-white">Publication: Improving Autonomous Vehicle Vision</h3>
+                    <p class="text-gray-400 mb-4">2025 • International Conference (IDCIoT-2025)</p>
+                    <p class="text-gray-300 mb-6 group-hover:block">"Improving the Autonomous Vehicle Vision with Synthetic Data Using Gen AI: An Approach" published in Proceedings of the 3rd International Conference on Intelligent Data Communication Technologies and Internet of Things, REVA University.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-gray-700 rounded-full text-xs text-blue-400">Generative AI</span>
+                        <span class="px-3 py-1 bg-gray-700 rounded-full text-xs text-purple-400">Computer Vision</span>
+                        <span class="px-3 py-1 bg-gray-700 rounded-full text-xs text-green-400">Research</span>
+                    </div>
+                    <a href="https://share.google/mOL0YZF8JKsMGXCAB" class="inline-flex items-center text-blue-400 hover:text-blue-300">
+                        View Publication <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4 gradient-text">Education & Achievements</h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mb-8"></div>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <!-- Education Timeline -->
+            <div>
+                <h3 class="text-2xl font-semibold mb-8 text-blue-400">Education</h3>
+                <div class="relative">
+                    <div class="border-l-2 border-gray-700 ml-8 space-y-10">
+                        <!-- Education 1 -->
+                        <div class="relative timeline-item pl-10">
+                            <div class="bg-gray-800 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                                <h4 class="text-xl font-bold text-white mb-2">B.Tech in Computer Science</h4>
+                                <p class="text-gray-400 mb-1">Vel Tech Rangarajan Dr. Sagunthala R&D Institute, Chennai</p>
+                                <p class="text-gray-500">2021 - 2025 (Expected)</p>
+                                <p class="mt-2 text-blue-400 font-medium">CGPA: 8.9</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Education 2 -->
+                        <div class="relative timeline-item pl-10">
+                            <div class="bg-gray-800 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                                <h4 class="text-xl font-bold text-white mb-2">Senior Secondary (12th)</h4>
+                                <p class="text-gray-400 mb-1">A.P Model Junior College</p>
+                                <p class="text-gray-500">2019 - 2021</p>
+                                <p class="mt-2 text-blue-400 font-medium">Percentage: 95%</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Education 3 -->
+                        <div class="relative timeline-item pl-10">
+                            <div class="bg-gray-800 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                                <h4 class="text-xl font-bold text-white mb-2">Secondary (10th)</h4>
+                                <p class="text-gray-400 mb-1">A.P Model High School</p>
+                                <p class="text-gray-500">2019</p>
+                                <p class="mt-2 text-blue-400 font-medium">GPA: 9.5</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Achievements Section -->
+<div>
+    <h3 class="text-2xl font-semibold mb-8 text-blue-400">Achievements</h3>
+    <div class="space-y-6">
+
+        <!-- Achievement 1 -->
+        <div class="bg-gray-800 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 group flex justify-between items-start">
+            <div class="flex items-start">
+                <div class="flex-shrink-0 mr-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center text-white group-hover:rotate-12 transition-transform duration-300">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-1">Finalist – L&T Techgium-7</h4>
+                    <p class="text-gray-400">L&T Technology (2024)</p>
+                    <p class="mt-2 text-gray-300">Selected among top teams in national level tech competition organized by L&T Technology Services.</p>
+                </div>
+            </div>
+            <button onclick="openCertificate('certificates/lnt_certificate.pdf')" 
+                class="text-blue-400 hover:text-blue-500 ml-4" title="View Certificate">
+                <i class="fas fa-eye text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Achievement 2 -->
+        <div class="bg-gray-800 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 group flex justify-between items-start">
+            <div class="flex items-start">
+                <div class="flex-shrink-0 mr-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-r from-purple-500 to-pink-600 flex items-center justify-center text-white group-hover:rotate-12 transition-transform duration-300">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-1">Winner – ML Hackathon</h4>
+                    <p class="text-gray-400">Vel Tech University (2024)</p>
+                    <p class="mt-2 text-gray-300">Won first prize in university-level machine learning hackathon for innovative solution in computer vision.</p>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- Achievement 3 -->
+        <div class="bg-gray-800 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 group flex justify-between items-start">
+            <div class="flex items-start">
+                <div class="flex-shrink-0 mr-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-r from-green-500 to-teal-600 flex items-center justify-center text-white group-hover:rotate-12 transition-transform duration-300">
+                        <i class="fas fa-award"></i>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-1">Selected – Tata Innovent Stage 2</h4>
+                    <p class="text-gray-400">Tata Technologies (2024)</p>
+                    <p class="mt-2 text-gray-300">Qualified for second stage of Tata Technologies' innovation competition among engineering students nationwide.</p>
+                </div>
+            </div>
+            
+        </div>
+
+    </div>
+</div>
+
+
+                
+               <!-- Certifications -->
+<div class="mt-12">
+    <h3 class="text-2xl font-semibold mb-4 text-blue-400">Certifications</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+        <!-- Python Essentials -->
+        <div class="bg-gray-800 p-4 rounded-lg flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full bg-blue-500 bg-opacity-20 flex items-center justify-center mr-3">
+                    <i class="fas fa-certificate text-blue-400"></i>
+                </div>
+                <span class="text-gray-300">LangChain -Agentic AI Engineering with LangChain & LangGraph - Udemy(2026)</span>
+            </div>
+            <button onclick="openCertificate('certificates/Langchain.pdf')" 
+                    class="text-sm text-blue-400 underline hover:text-blue-300">
+                View Certificate
+            </button>
+        </div>
+
+        <!-- AI & ML Internship -->
+        <div class="bg-gray-800 p-4 rounded-lg flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full bg-purple-500 bg-opacity-20 flex items-center justify-center mr-3">
+                    <i class="fas fa-certificate text-purple-400"></i>
+                </div>
+                <span class="text-gray-300">MCP - Orelly (2026)</span>
+            </div>
+            <button onclick="openCertificate('certificates/ai_ml_internship.pdf')" 
+                    class="text-sm text-blue-400 underline hover:text-blue-300">
+                View Certificate
+            </button>
+        </div>
+
+        <!-- Python Course -->
+        <div class="bg-gray-800 p-4 rounded-lg flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full bg-green-500 bg-opacity-20 flex items-center justify-center mr-3">
+                    <i class="fas fa-certificate text-green-400"></i>
+                </div>
+                <span class="text-gray-300">ntroduction to Large Language
+Models
+Introduction to Large Language Models– Linkedin Learning (2025)</span>
+            </div>
+            <button onclick="openCertificate('certificates/CertificateOfCompletion_Introduction to Large Language Models (2).pdf')" 
+                    class="text-sm text-blue-400 underline hover:text-blue-300">
+                View Certificate
+            </button>
+        </div>
+
+        <!-- AWS Workshop -->
+        <div class="bg-gray-800 p-4 rounded-lg flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full bg-yellow-500 bg-opacity-20 flex items-center justify-center mr-3">
+                    <i class="fas fa-certificate text-yellow-400"></i>
+                </div>
+                <span class="text-gray-300">Docker Foundations Professional Certificate – LinkedIn Learning (2025)</span>
+            </div>
+            <button onclick="openCertificate('certificates/CertificateOfCompletion_Docker Foundations Professional Certificate (1).pdf')" 
+                    class="text-sm text-blue-400 underline hover:text-blue-300">
+                View Certificate
+            </button>
+        </div>
+
+        
+    </div>
+</div>
+
+
+<!-- PDF Modal -->
+<div id="certificateModal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-4 max-w-4xl w-full relative">
+        <button onclick="closeCertificate()" 
+                class="absolute top-2 right-2 text-red-500 text-xl font-bold">✖</button>
+        <iframe id="certificateFrame" src="" class="w-full h-[80vh] rounded"></iframe>
+    </div>
+</div>
+
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-gray-900 bg-opacity-50">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4 gradient-text">Get In Touch</h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mb-8"></div>
+            <p class="max-w-2xl mx-auto text-gray-400">Have a project in mind or want to discuss potential opportunities? Feel free to reach out!</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div>
+                <h3 class="text-2xl font-semibold mb-6 text-blue-400">Contact Information</h3>
+                <div class="space-y-6">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-500 bg-opacity-20 flex items-center justify-center mr-4">
+                            <i class="fas fa-envelope text-blue-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-medium text-gray-300">Email</h4>
+                            <a href="mailto:sai91604353@gmail.com@gmail.com" class="text-gray-400 hover:text-blue-400 transition-colors">sai91604353@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500 bg-opacity-20 flex items-center justify-center mr-4">
+                            <i class="fas fa-phone text-purple-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-medium text-gray-300">Phone</h4>
+                            <a href="tel:+916301106923" class="text-gray-400 hover:text-blue-400 transition-colors">+91-6301106923</a>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-green-500 bg-opacity-20 flex items-center justify-center mr-4">
+                            <i class="fab fa-github text-green-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-medium text-gray-300">GitHub</h4>
+                            <a href="http://github.com/Saivs123" target="_blank" class="text-gray-400 hover:text-blue-400 transition-colors">http://github.com/Saivs123</a>
+                        </div>
+
+                    </div>
+                    <div class="flex items-start">
+    <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-500 bg-opacity-20 flex items-center justify-center mr-4">
+        <i class="fab fa-linkedin text-blue-400"></i>
+    </div>
+    <div>
+        <h4 class="text-lg font-medium text-gray-300">LinkedIn</h4>
+        <a href="www.linkedin.com/in/venkata-sai6301" target="_blank" class="text-gray-400 hover:text-blue-400 transition-colors">
+            www.linkedin.com/in/venkata-sai
+        </a>
+    </div>
+</div>
+                </div>
+                
+                
+            </div>
+            
+            <div>
+                <form id="contact-form" class="bg-gray-800 p-8 rounded-xl shadow-lg">
+  <div class="mb-6">
+    <label for="name" class="block text-gray-300 mb-2">Your Name</label>
+    <input type="text" id="name" name="name" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white placeholder-gray-400" placeholder="John Doe" required>
+  </div>
+  <div class="mb-6">
+    <label for="email" class="block text-gray-300 mb-2">Email Address</label>
+    <input type="email" id="email" name="email" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white placeholder-gray-400" placeholder="john@example.com" required>
+  </div>
+  <div class="mb-6">
+    <label for="message" class="block text-gray-300 mb-2">Your Message</label>
+    <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white placeholder-gray-400" placeholder="Hello Durga..."></textarea>
+  </div>
+  <button type="submit" class="w-full px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg font-medium hover:opacity-90 transition-all transform hover:scale-[1.01]">
+    Send Message
+  </button>
+</form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col items-center justify-center">
+                <div class="flex items-center mb-6">
+                    <span class="text-xl font-bold gradient-text">K. Durga Chandra Mouli</span>
+                </div>
+                <div class="flex space-x-6 mb-6">
+                    <a href="https://github.com/Mouli9625" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-github text-2xl"></i>
+                    </a>
+                    <a href="mailto:durgachandramoulik@gmail.com" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fas fa-envelope text-2xl"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/mouli-kadiyapu" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-linkedin-in text-2xl"></i>
+                    </a>
+                </div>
+                <p class="text-gray-500 text-sm text-center">© 2024 K. Durga Chandra Mouli. All rights reserved.</p>
+            </div>
+        </div>
+        
+        <!-- Back to top button -->
+        <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 bg-gray-800 rounded-full shadow-lg flex items-center justify-center text-gray-400 hover:text-white hover:bg-blue-500 transition-all opacity-0 invisible">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </footer>
+
+    <script>
+
+       document.getElementById("contact-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    emailjs.sendForm("service_3mbr3rq", "template_m6j96jl", this)
+      .then(function () {
+        alert("Email sent successfully!");
+      }, function (error) {
+        console.log("FAILED...", error);
+        alert("Email sending failed. Check console for error.");
+      });
+  });
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Animate skill bars on scroll
+        function animateSkillBars() {
+            const skillBars = document.querySelectorAll('.skill-bar');
+            skillBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 100);
+            });
+        }
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.id === 'skills' || entry.target.classList.contains('skill-section')) {
+                        animateSkillBars();
+                    }
+                    entry.target.classList.add('animate-fadeIn');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Initialize Vanta.js background
+        VANTA.NET({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x3b82f6,
+            backgroundColor: 0x0,
+            points: 12.00,
+            maxDistance: 22.00,
+            spacing: 17.00
+        });
+
+        function openCertificate(pdfPath) {
+    document.getElementById('certificateFrame').src = pdfPath + "#toolbar=0";
+    document.getElementById('certificateModal').classList.remove('hidden');
+    document.getElementById('certificateModal').classList.add('flex');
+}
+
+function closeCertificate() {
+    document.getElementById('certificateModal').classList.add('hidden');
+    document.getElementById('certificateModal').classList.remove('flex');
+    document.getElementById('certificateFrame').src = "";
+}
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
